@@ -43,6 +43,16 @@ void TX07KTXC::Init()
   attachInterrupt(digitalPinToInterrupt(interruptPin), handler, CHANGE);
 }
 
+void TX07KTXC::Pause()
+{
+  detachInterrupt(digitalPinToInterrupt(interruptPin));
+}
+
+void TX07KTXC::Resume()
+{
+  attachInterrupt(digitalPinToInterrupt(interruptPin), handler, CHANGE);
+}
+
 void TX07KTXC::handler()
 {
   static unsigned long duration = 0;
