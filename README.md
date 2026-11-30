@@ -42,6 +42,13 @@ This Arduino library enables communication with TX07K/TXC wireless temperature a
    }
    ```
 
+6. **Optionally pause reception** while a transmitter on the same board is active, so the receiver does not process the board's own signal:
+   ```cpp
+   sensor.Pause();
+   // transmit
+   sensor.Resume();
+   ```
+
 ## Notes
 
 - Only one instance of `TX07KTXC` should be used at a time due to static member variables.

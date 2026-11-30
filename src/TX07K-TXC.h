@@ -24,4 +24,6 @@ class TX07KTXC
     TX07KTXC(uint8_t interruptPin, uint8_t enablePin, void (*temperatureChanged)(double, uint8_t, uint8_t, uint8_t*, bool));
     void Init();
     void CheckTemperature();
+    void Pause();
+    void Resume();
 };
